@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDB Management</title>
+<meta name="description" content="IT support and AI automation for Austin churches, childcare centers, nonprofits and small offices. Book a free IT check-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm: a local IT person you can call, not a corporation
+   IDEA the paper IT check-up report a tech leaves after a site visit
+   PICTURE a full-width check-up report card in the hero, findings turning into fixes
+   COLOUR deep forest green field, white paper, warm gold for fixed items and the main button
+   TYPE Archivo (condensed, bold) for titles + Atkinson Hyperlegible for reading
+   LAYOUT title and buttons across the top of the blue band, report card full width beneath; phone stacks title, card, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a13);--ink:light-dark(#13231b,#eef5f0);--soft:light-dark(#4b5b52,#b7c9bd);--blue:light-dark(#1f4d3a,#163a2c);--blue2:light-dark(#2f6b4f,#3f8564);--paper:light-dark(#ffffff,#142a20);--line:light-dark(#d6e4db,#2b4a3b);--sun:#e3b23c;--sunink:#2a1d00;--tint:light-dark(#eef5f0,#112219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:80%;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.main{background:var(--sun);color:var(--sunink)}
+.btn.main:hover{background:#efc35a}
+.btn.ghost{border-color:currentColor}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.01em}
+.logo span{font-weight:600;opacity:.8}
+.nav ul{display:flex;gap:6px 22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+.nav ul a{text-decoration:none;font-weight:700;padding:8px 0}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:40px;padding:8px 16px}
+@media(max-width:700px){.nav .hide{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">LDB <span>Management</span></a>
+    <ul>
+      <li class="hide"><a href="#who">Who I help</a></li>
+      <li class="hide"><a href="#services">Services</a></li>
+      <li class="hide"><a href="#pricing">Pricing</a></li>
+      <li class="hide"><a href="#about">About</a></li>
+      <li><a class="btn main" href="#contact">Book a free check-up</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-top:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;max-width:16ch}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{color:#d7e8dd;margin-bottom:22px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.report{margin-top:clamp(28px,4vw,48px);background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.15);padding:clamp(18px,2.4vw,28px)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.rhead strong{font-family:Archivo,sans-serif;font-stretch:80%;font-size:24px}
+.rhead small{color:var(--soft);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0}
+.item{padding:16px 14px 14px;border-bottom:1px solid var(--line)}
+.item+.item{border-left:1px solid var(--line)}
+.item b{display:block;font-size:16px}
+.was{display:block;color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soft) 60%,transparent);margin-top:4px}
+.now{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
+.mark{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;transform:scale(0);animation:pop .4s ease-out forwards}
+.mark svg{width:14px;height:14px}
+@keyframes pop{70%{transform:scale(1.15)}to{transform:scale(1)}}
+.rfoot{margin-top:14px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.hero .top{grid-template-columns:1fr}}
+@media(max-width:600px){.item+.item{border-left:0}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>IT help for Austin churches, childcare centers and nonprofits</h1>
+      <div>
+        <p class="lead">I keep your computers, Wi-Fi, email and backups running, and set up AI tools that save your staff hours every week. Flat monthly pricing, one local person who answers the phone.</p>
+        <div class="acts">
+          <a class="btn main" href="#contact">Book a free IT check-up</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+      </div>
+    </div>
+    <div class="report" aria-label="Example IT check-up report">
+      <div class="rhead"><strong>IT check-up report</strong><small>Example of what a free check-up covers</small></div>
+      <div class="items" id="items"></div>
+      <p class="rfoot">Every check-up ends with a written report like this and a plain-English plan. You decide what to fix.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:36px}
+.cols p{color:var(--soft);margin-top:8px}
+.who h3{padding-top:14px;border-top:4px solid var(--blue2)}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band who" id="who">
+  <div class="wrap">
+    <h2>Built for small teams without an IT person</h2>
+    <div class="cols">
+      <div><h3>Childcare centers</h3><p>Check-in systems, parent records, staff accounts and licensing paperwork. I run IT and operations for a children's center with more than 100 employees, so I know how your day works.</p></div>
+      <div><h3>Churches</h3><p>Office computers, online giving, livestream gear and Wi-Fi that holds up on Sunday morning, without relying on a volunteer who's moved away.</p></div>
+      <div><h3>Nonprofits and small offices</h3><p>Microsoft 365, security and backups for teams of 3 to 15 people who are too small for big IT firms but still need things to just work.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--tint)}
+.svc .cols>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px}
+.svc ul{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+.svc li{margin-top:4px}
+.svc .from{display:block;margin-top:14px;font-weight:700;color:var(--ink)}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <p class="lead" style="margin-top:12px">Start with IT support, then add AI and web work when you're ready.</p>
+    <div class="cols">
+      <div><h3>Managed IT</h3>
+        <ul><li>Help desk by phone and remote</li><li>Microsoft 365, email and user accounts</li><li>Security updates and monitoring</li><li>Backups, MFA and endpoint security</li><li>Wi-Fi, printers and new computer setup</li></ul>
+        <span class="from">From $75 per user each month</span></div>
+      <div><h3>AI automation</h3>
+        <ul><li>Intake and enrollment forms that file themselves</li><li>Automatic follow-up emails and reminders</li><li>Reports pulled from your spreadsheets</li><li>AI assistants set up safely for your staff</li></ul>
+        <span class="from">Projects from $1,500</span></div>
+      <div><h3>Websites</h3>
+        <ul><li>Clean, mobile-friendly 5 to 10 page sites</li><li>Online giving, forms and event pages</li><li>Hosting, updates and security handled</li></ul>
+        <span class="from">From $1,500, plus $75 a month hosting</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.price table{width:100%;border-collapse:collapse;margin-top:32px}
+.price th,.price td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.price thead th{font-size:15px;color:var(--soft);font-weight:700;border-bottom:2px solid var(--ink)}
+.price td:first-child{font-weight:700;white-space:nowrap}
+.price .amt{white-space:nowrap;font-family:Archivo,sans-serif;font-stretch:80%;font-size:22px;font-weight:700}
+.price .amt small{font-family:"Atkinson Hyperlegible",sans-serif;font-size:14px;font-weight:400;color:var(--soft)}
+.price .pick td{background:color-mix(in srgb,var(--sun) 22%,transparent)}
+.note{margin-top:18px;color:var(--soft);font-size:15px}
+@media(max-width:600px){.price table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 8px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}}
+</style>
+<section class="band price" id="pricing">
+  <div class="wrap">
+    <h2>Simple monthly pricing</h2>
+    <p class="lead" style="margin-top:12px">Month to month, no long contract. Priced per person who uses a computer, so you only pay for the people you have.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Plan</th><th>Price</th><th>What's included</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td>IT Essentials</td><td class="amt">$75 <small>per user / month</small></td><td>Microsoft 365 and account admin, help desk, security updates, monitoring. $300 monthly minimum.</td><td>Very small offices</td></tr>
+        <tr class="pick"><td>IT Standard</td><td class="amt">$110 <small>per user / month</small></td><td>Everything in Essentials, plus backups, endpoint security, MFA setup and a quarterly review.</td><td>Most churches and childcare centers</td></tr>
+        <tr><td>IT Plus</td><td class="amt">$150 <small>per user / month</small></td><td>Everything in Standard, plus a monthly on-site visit, vendor management and an AI assistant set up for your team.</td><td>Busy offices that want hands-on help</td></tr>
+        <tr><td>IT cleanup</td><td class="amt">$300&#8209;$800 <small>one time</small></td><td>A one-time project to fix what the check-up finds: backups, passwords and MFA, updates, Wi-Fi and old accounts. Priced by size before any work starts.</td><td>Getting things in shape before choosing a plan</td></tr>
+        <tr><td>One-time help</td><td class="amt">$95 <small>per hour</small></td><td>Fixes and setups for organizations not on a plan. One hour minimum.</td><td>Trying me out</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Example: an 8-person office on IT Standard pays $880 a month. Texas sales tax applies to some IT services. Nonprofits with an exemption certificate don't pay it.</p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--blue);color:#fff}
+.how .cols p{color:#d7e8dd}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:36px;list-style:none;padding:0}
+.steps li{border-top:4px solid var(--sun);padding-top:14px}
+.steps p{color:#d7e8dd;margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>How getting started works</h2>
+    <ol class="steps">
+      <li><h3>Free check-up</h3><p>A 30-minute visit or call. I look at your computers, Wi-Fi, accounts, backups and security, then send a short written report.</p></li>
+      <li><h3>Your plan</h3><p>You get a clear quote with what to fix first and what it costs. No pressure, and the report is yours to keep either way.</p></li>
+      <li><h3>Ongoing care</h3><p>I fix what's urgent, set up monitoring and backups, and you get one number to call when something breaks.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;margin-top:28px;align-items:start}
+.about p+p{margin-top:14px}
+.facts{list-style:none;margin:0;padding:22px 24px;background:var(--tint);border-radius:12px}
+.facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts b{display:block}
+@media(max-width:820px){.about .grid{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <h2>Hi, I'm Matthew Uhlar</h2>
+    <div class="grid">
+      <div>
+        <p>I started LDB Management in 2017 building websites and database systems for small businesses. Since then I've run day-to-day IT and led a four-person IT and software team at a construction company, and I direct finance, HR, IT and operations at a church and children's center that grew from 50 to more than 100 employees.</p>
+        <p>I know what it's like when the check-in system goes down at drop-off or the Wi-Fi quits during a service. My job is to make technology one less thing you have to think about, and to explain it in plain English when you do.</p>
+        <p>I'm based in Austin, I hold a bachelor's in computer science and I'm finishing a master's in artificial intelligence and machine learning.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Building for small organizations</b>Since 2017</li>
+        <li><b>IT and software team lead</b>Four-person team</li>
+        <li><b>Education</b>BS in Computer Science, MS in AI and Machine Learning in progress</li>
+        <li><b>Certification</b>Certified SAFe Scrum Master</li>
+        <li><b>Based in</b>Austin, Texas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.offer{background:var(--sun);color:var(--sunink)}
+.offer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.offer p{max-width:60ch;margin-top:10px;font-size:18px}
+.offer .btn{background:var(--sunink);color:#fff}
+</style>
+<section class="band offer">
+  <div class="wrap">
+    <div>
+      <h2>Founding client offer</h2>
+      <p>My first five managed IT clients get no setup fee and their monthly rate locked for 12 months.</p>
+    </div>
+    <a class="btn" href="#contact">Claim a spot</a>
+  </div>
+</section>
+
+<style>
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:24px}
+.card{background:var(--tint);border-radius:12px;padding:24px}
+.card a{font-weight:700;font-size:20px;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+.card p+p{margin-top:16px}
+.card small{display:block;color:var(--soft);font-size:15px}
+.contact ul{padding-left:20px;color:var(--soft);margin:12px 0 0}
+@media(max-width:820px){.contact .grid{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Book a free IT check-up</h2>
+    <div class="grid">
+      <div>
+        <p class="lead">Call, text or email and tell me a little about your organization. I'll set up a 30-minute check-up at a time that works for you, usually within the week.</p>
+        <ul><li>How many people use computers</li><li>What's been giving you trouble</li><li>Your best days and times</li></ul>
+      </div>
+      <div class="card">
+        <p><small>Call or text</small><a href="tel:+17197259097">719-725-9097</a></p>
+        <p><small>Email</small><a href="mailto:muhlar@ldbmanagement.org?subject=Free%20IT%20check-up">muhlar@ldbmanagement.org</a></p>
+        <p><small>Service area</small>Austin, Round Rock, Pflugerville, Cedar Park and nearby, plus remote support anywhere</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--blue);color:#d7e8dd;padding-block:28px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:15px}
+.foot a{color:#fff}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <span>LDB Management, Austin, Texas</span>
+    <span><a href="#top">Back to top</a></span>
+    <span>&copy; <span id="yr">2026</span> LDB Management</span>
+  </div>
+</footer>
+
+<script>
+{
+  const items=[
+    ["Backups","Last backup: unknown","Daily backups, tested monthly"],
+    ["Passwords","One shared admin password","Separate accounts with MFA"],
+    ["Wi-Fi","Drops in the back rooms","Full coverage, guest network split off"],
+    ["Updates","Several PCs months behind","Updates run automatically"],
+    ["Email","Staff on personal Gmail","Microsoft 365 for every staff member"]
+  ];
+  const tick='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#2a2000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const el=document.getElementById('items');
+  el.innerHTML=items.map((r,i)=>`<div class="item"><b>${r[0]}</b><span class="was">${r[1]}</span><span class="now"><span class="mark" style="animation-delay:${.5+i*.35}s">${tick}</span>${r[2]}</span></div>`).join('');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.tBodies[0].rows])[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'');}
+}
+</script>
+</body>
+</html>
