@@ -81,9 +81,9 @@ a{color:inherit}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
 .rhead strong{font-family:Archivo,sans-serif;font-stretch:80%;font-size:24px}
 .rhead small{color:var(--soft);font-size:14px}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0}
-.item{padding:16px 14px 14px;border-bottom:1px solid var(--line)}
-.item+.item{border-left:1px solid var(--line)}
+.items{margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.item{padding:16px 14px 14px;background:var(--paper)}
+@media(max-width:900px){.items{grid-template-columns:1fr}}
 .item b{display:block;font-size:16px}
 .was{display:block;color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soft) 60%,transparent);margin-top:4px}
 .now{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
@@ -92,7 +92,6 @@ a{color:inherit}
 @keyframes pop{70%{transform:scale(1.15)}to{transform:scale(1)}}
 .rfoot{margin-top:14px;font-size:14px;color:var(--soft)}
 @media(max-width:900px){.hero .top{grid-template-columns:1fr}}
-@media(max-width:600px){.item+.item{border-left:0}}
 </style>
 <section class="band hero" id="top">
   <div class="wrap">
