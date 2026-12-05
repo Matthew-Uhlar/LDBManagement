@@ -257,6 +257,19 @@ a{color:inherit}
 .card p+p{margin-top:16px}
 .card small{display:block;color:var(--soft);font-size:15px}
 .contact ul{padding-left:20px;color:var(--soft);margin:12px 0 0}
+.cform{display:grid;gap:14px;margin-top:20px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.cform label .lt{color:inherit}
+.cform label .lt span{font-weight:400;color:var(--soft)}
+.cform input,.cform select,.cform textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;box-sizing:border-box}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--blue)}
+.cform textarea{resize:vertical}
+.cform .btn{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px}
+.contact .card{align-self:start}
+.cform .hp{position:absolute;left:-9999px}
+.cstatus{margin:0;font-weight:700}
+@media(max-width:560px){.cform .row{grid-template-columns:1fr}}
 @media(max-width:820px){.contact .grid{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact">
@@ -264,8 +277,24 @@ a{color:inherit}
     <h2>Book a free IT check-up</h2>
     <div class="grid">
       <div>
-        <p class="lead">Call, text or email and tell me a little about your organization. I'll set up a 30-minute check-up at a time that works for you, usually within the week.</p>
-        <ul><li>How many people use computers</li><li>What's been giving you trouble</li><li>Your best days and times</li></ul>
+        <p class="lead">Send the form, call, text or email and tell me a little about your organization. I'll set up a 30-minute check-up at a time that works for you, usually within the week.</p>
+        <form class="cform" id="cform" action="https://formsubmit.co/muhlar@ldbmanagement.org" method="POST">
+          <input type="hidden" name="_subject" value="New check-up request from ldbmanagement.org">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Organization<input name="organization" autocomplete="organization" required></label>
+          </div>
+          <div class="row">
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <label><span class="lt">Phone <span>(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
+          </div>
+          <label>How many people use computers?<select name="computer_users"><option>1 to 10</option><option>11 to 25</option><option>26 to 50</option><option>More than 50</option><option>Not sure</option></select></label>
+          <label>What's been giving you trouble, and what days and times work best?<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn main" type="submit">Request my free check-up</button>
+          <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="card">
         <p><small>Call or text</small><a href="tel:+17197259097">719-725-9097</a></p>
@@ -290,6 +319,20 @@ a{color:inherit}
 </footer>
 
 <script>
+{
+  const f=document.getElementById('cform'), st=document.getElementById('cstatus');
+  f.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const b=f.querySelector('button'); b.disabled=true; st.textContent='Sending...';
+    try{
+      const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+      const j=await r.json();
+      if(!r.ok||j.success==='false'||j.success===false) throw new Error(j.message||'failed');
+      f.reset(); st.textContent='Thanks! Your request was sent. I will reach out within one business day.';
+    }catch(err){ st.textContent='That did not send. Please call or text 719-725-9097 instead.'; }
+    b.disabled=false;
+  });
+}
 {
   const items=[
     ["Backups","Last backup: unknown","Daily backups, tested monthly"],
