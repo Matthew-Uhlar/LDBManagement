@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LDB Management</title>
 <meta name="description" content="IT support and AI automation for Austin churches, childcare centers, nonprofits and small offices. Book a free IT check-up.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="LDB Management: IT and AI Services in Austin">
+<meta property="og:description" content="IT support and AI automation for Austin churches, childcare centers and nonprofits. Book a free IT check-up.">
+<meta property="og:image" content="https://ldbmanagement.org/og-image.png">
+<meta property="og:url" content="https://ldbmanagement.org/">
+<meta name="theme-color" content="#1f4d3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and warm: a local IT person you can call, not a corporation
    IDEA the paper IT check-up report a tech leaves after a site visit
@@ -41,8 +49,9 @@ a{color:inherit}
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding-inline:max(5vw,16px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:64px}
-.logo{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.01em}
-.logo span{font-weight:600;opacity:.8}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,sans-serif;text-decoration:none}
+.logo .ldb{font-stretch:62%;font-weight:900;font-size:30px;line-height:.85;padding-bottom:4px;border-bottom:4px solid var(--sun)}
+.logo .mgmt{font-weight:700;font-size:19px;padding-left:10px;border-left:2px solid currentColor;opacity:.85}
 .nav ul{display:flex;gap:6px 22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
 .nav ul a{text-decoration:none;font-weight:700;padding:8px 0}
 .nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -51,7 +60,7 @@ a{color:inherit}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">LDB <span>Management</span></a>
+    <a class="logo" href="#top" aria-label="LDB Management home"><span class="ldb">LDB</span><span class="mgmt">Management</span></a>
     <ul>
       <li class="hide"><a href="#who">Who I help</a></li>
       <li class="hide"><a href="#services">Services</a></li>
