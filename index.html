@@ -163,6 +163,8 @@ a{color:inherit}
 .price .amt{white-space:nowrap;font-family:Archivo,sans-serif;font-stretch:80%;font-size:22px;font-weight:700}
 .price .amt small{font-family:"Atkinson Hyperlegible",sans-serif;font-size:14px;font-weight:400;color:var(--soft)}
 .note{margin-top:18px;color:var(--soft);font-size:15px}
+.signup{margin-top:28px;padding:22px 24px;background:var(--tint);border-radius:12px}
+.signup .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:600px){.price table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:4px 8px}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;font-size:14px}}
 </style>
 <section class="band price" id="pricing">
@@ -180,6 +182,15 @@ a{color:inherit}
         <tr><td>One-time help</td><td class="amt">$95 <small>per hour</small></td><td>Fixes and setups for organizations not on a plan. One hour minimum.</td><td>Trying us out</td></tr>
       </tbody>
     </table>
+    </div>
+    <div class="signup">
+      <p><b>Ready to start?</b> Pick your plan and number of users, and sign up securely online.</p>
+      <div class="acts">
+        <a class="btn ghost" href="https://buy.stripe.com/8x24gA1gme4j5UzgOl8k800" target="_blank" rel="noopener">Start IT Essentials</a>
+        <a class="btn main" href="https://buy.stripe.com/14AbJ21gmf8ndn18hP8k801" target="_blank" rel="noopener">Start IT Standard</a>
+        <a class="btn ghost" href="https://buy.stripe.com/cNi28s4sy9O30Af69H8k802" target="_blank" rel="noopener">Start IT Plus</a>
+      </div>
+      <p class="note" style="margin-top:10px">Not sure which plan fits? <a href="#contact">Book a free check-up first.</a></p>
     </div>
     <p class="note">Example: an 8-person office on IT Standard pays $880 a month. Texas sales tax applies to some IT services. Nonprofits with an exemption certificate don't pay it.</p>
   </div>
@@ -316,7 +327,7 @@ a{color:inherit}
 <footer class="band foot">
   <div class="wrap">
     <span>LDB Management, Austin, Texas</span>
-    <span><a href="#top">Back to top</a></span>
+    <span><a href="https://billing.stripe.com/p/login/8x24gA1gme4j5UzgOl8k800" target="_blank" rel="noopener">Client billing portal</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span>
     <span>&copy; <span id="yr">2026</span> LDB Management</span>
   </div>
 </footer>
